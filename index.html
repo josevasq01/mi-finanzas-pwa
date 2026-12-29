@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="Gestor financiero personal en soles peruanos">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Mi Finanzas</title>
+<style>
+:root{--bg:#0B1220;--panel:#111C2E;--line:#26364D;--muted:#91A0B8;--teal:#00C897}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#F3F6FC;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;min-height:100dvh}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#101B2D;border-bottom:1px solid var(--line)}
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--teal);color:#06251D;font-size:26px;font-weight:900}
+.brand{font-weight:850;font-size:19px;letter-spacing:.02em}
+main{width:min(560px,100%);margin:auto;padding:28px 22px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+h1{font-size:25px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.55}
+button,a.action{display:flex;justify-content:center;align-items:center;width:100%;border:0;border-radius:14px;background:var(--teal);color:#06251D;font-weight:800;font-size:16px;padding:16px;text-decoration:none;cursor:pointer;margin-top:22px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+#desktopFrame{display:none;width:100%;height:calc(100dvh - 72px);border:0;background:var(--bg)}
+@media(min-width:800px){body.desktop main{display:none}body.desktop #desktopFrame{display:block}}
+</style>
+</head>
+<body>
+<header><div class="mark">₣</div><div class="brand">MI FINANZAS</div></header>
+<main>
+ <section class="card">
+  <h1>Tu gestor financiero</h1>
+  <p>Para proteger tu sesión de Google, en Android abriremos Mi Finanzas directamente desde Google Apps Script, en lugar de cargarlo dentro de una ventana incrustada.</p>
+  <a class="action" href="https://script.google.com/a/macros/utec.edu.pe/s/AKfycbw8Ure3L7d1SbF8RuQ3zwUqs1wNOHgW3V0LeR28AW99o2jujWPpyAKD6OeeREEUh1IZ/exec" id="openApp">Abrir Mi Finanzas</a>
+  <div class="small">Tus movimientos y saldos siguen guardándose en tu Google Sheets. Se requiere conexión a Internet.</div>
+ </section>
+</main>
+<iframe id="desktopFrame" title="Mi Finanzas" src="https://script.google.com/a/macros/utec.edu.pe/s/AKfycbw8Ure3L7d1SbF8RuQ3zwUqs1wNOHgW3V0LeR28AW99o2jujWPpyAKD6OeeREEUh1IZ/exec"></iframe>
+<script>
+if (window.matchMedia('(min-width: 800px)').matches) document.body.classList.add('desktop');
+if ('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
